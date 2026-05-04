@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Book Appointment</title>
+
+<style>
+body{
+font-family: Arial;
+background:#f4f6f9;
+margin:0;
+padding-bottom:200px;
+}
+
+.wrapper{
+display:flex;
+justify-content:center;
+gap:40px;
+margin-top:60px;
+padding:20px;
+min-height:90vh;
+}
+.form-box{
+width:500px;
+background:white;
+padding:35px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+.contact-box{
+width:400px;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+font-size:24px;
+color:#0077cc;
+}
+
+
+input,select{
+width:100%;
+padding:14px;
+margin-top:8px;
+margin-bottom:18px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:15px;
+}
+
+button{
+width:100%;
+padding:14px;
+background:#0077cc;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button{
+background:#0077cc;
+color:white;
+border:none;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#005fa3;
+}
+.contact-item{
+display:flex;
+align-items:flex-start;
+gap:12px;
+margin-bottom:20px;
+}
+
+.contact-item img{
+width:22px;
+height:22px;
+margin-top:3px;
+}
+
+.contact-text strong{
+color:#0077cc;
+display:block;
+margin-bottom:3px;
+}
+
+
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+
+<div class="form-box">
+
+<h2>Book Appointment</h2>
+
+<form id="form">
+
+<label>Name</label>
+<input type="text" id="name" required>
+
+<label>Phone Number</label>
+<input 
+type="tel" 
+id="phone" 
+placeholder="Enter mobile number"
+maxlength="10"
+required>
+
+<label>Email</label>
+<input type="email" id="email" placeholder="Enter your email" required>
+<label>Select Treatment</label>
+
+<select id="treatment" required>
+<option value="">Select Treatment</option>
+
+<option>Aligner</option>
+<option>Artificial Complete Denture</option>
+<option>Fixed Partial Denture</option>
+<option>Flap Surgery</option>
+<option>Dental Implants</option>
+<option>Laser Surgery</option>
+<option>Orthodontic Treatment</option>
+<option>Pediatric Dentistry</option>
+<option>Root Canal Treatment</option>
+<option>Teeth Cleaning</option>
+<option>Teeth Extraction</option>
+<option>Tooth Filling</option>
+<option>Veneer Treatment</option>
+<option>Wisdom Teeth Removal</option>
+
+</select>
+
+<label>Select Doctor</label>
+
+<select id="doctor" required>
+
+<option value="">Select Doctor</option>
+
+<option>Dr. Anupriya</option>
+<option>Dr. Ananya Iyer</option>
+<option>Dr. Meera Subramanian</option>
+<option>Dr. Arvind Kumar</option>
+<option>Dr. Sneha N</option>
+
+</select>
+<label>Select Date</label>
+<input type="date" id="date" required>
+
+<label>Select Time</label>
+
+<select id="time" required>
+<option value="">Select Time</option>
+</select>
+
+<button type="submit">BOOK APPOINTMENT</button>
+
+</form>
+
+</div>
+
+<div class="contact-box">
+
+<h2>Reach Us</h2>
+
+<div class="contact-item">
+
+<img src="icons/Icon-city-center.png">
+
+<div class="contact-text">
+<strong>Address</strong>
+B2/8, SBM Layout, Anthivadi,<br>
+Hosur, Tamil Nadu 635109, India
+</div>
+
+</div>
+
+
+<div class="contact-item">
+
+<img src="icons/Icon-pickup.png">
+
+<div class="contact-text">
+<strong>Email</strong>
+info@sakthidentalclinic.in
+</div>
+
+</div>
+
+
+<div class="contact-item">
+
+<img src="icons/Icon-doctors.png">
+
+<div class="contact-text">
+<strong>Phone</strong>
++91 9862890897<br>
++91 9363298118
+</div>
+
+</div>
+
+
+<div class="contact-item">
+
+<img src="icons/Icon-parking.png">
+
+<div class="contact-text">
+<strong>Timings</strong>
+Sunday – Saturday<br>
+<b>9:00 AM – 7:00 PM</b>
+</div>
+
+</div>
+
+</div>
+</div>
+
+</div>
+<script>
+
+/* Doctor Availability */
+const doctorTimes = {
+
+"Dr. Anupriya":[
+"9:00 AM","9:30 AM","10:00 AM","10:30 AM","11:00 AM","11:30 AM",
+"12:00 PM","12:30 PM","1:00 PM"
+],
+
+"Dr. Ananya Iyer":[
+"10:00 AM","10:30 AM","11:00 AM","11:30 AM","12:00 PM","12:30 PM",
+"1:00 PM","1:30 PM","2:00 PM","2:30 PM","3:00 PM","3:30 PM",
+"4:00 PM","4:30 PM","5:00 PM"
+],
+
+"Dr. Meera Subramanian":[
+"11:00 AM","11:30 AM","12:00 PM","12:30 PM","1:00 PM","1:30 PM",
+"2:00 PM","2:30 PM","3:00 PM","3:30 PM","4:00 PM","4:30 PM",
+"5:00 PM","5:30 PM","6:00 PM"
+],
+
+"Dr. Arvind Kumar":[
+"9:00 AM","9:30 AM","10:00 AM","10:30 AM","11:00 AM","11:30 AM",
+"12:00 PM","12:30 PM","1:00 PM","1:30 PM","2:00 PM","2:30 PM",
+"3:00 PM","3:30 PM","4:00 PM","4:30 PM","5:00 PM","5:30 PM",
+"6:00 PM","6:30 PM","7:00 PM"
+],
+
+"Dr. Sneha N":[
+"10:00 AM","10:30 AM","11:00 AM","11:30 AM","12:00 PM","12:30 PM",
+"1:00 PM","1:30 PM","2:00 PM","2:30 PM","3:00 PM","3:30 PM",
+"4:00 PM","4:30 PM","5:00 PM","5:30 PM","6:00 PM"
+]
+
+};
+
+
+/* Load Booked Times */
+async function loadBookedTimes(date){
+
+const res = await fetch(`http://localhost:3000/booked-times/${date}`);
+const bookedTimes = await res.json();
+
+const timeSelect = document.getElementById("time");
+
+for(let option of timeSelect.options){
+
+option.disabled = false;
+
+if(bookedTimes.includes(option.value)){
+option.disabled = true;
+option.textContent = option.value + " (Booked)";
+}
+
+}
+
+}
+
+
+/* Page Load */
+document.addEventListener("DOMContentLoaded", function(){
+
+const dateInput = document.getElementById("date");
+
+/* Date Validation */
+const today = new Date();
+const maxDate = new Date();
+
+maxDate.setDate(today.getDate()+20);
+
+dateInput.min = today.toISOString().split("T")[0];
+dateInput.max = maxDate.toISOString().split("T")[0];
+
+const todayDate = today.toISOString().split("T")[0];
+dateInput.value = todayDate;
+
+
+/* Doctor auto select from About page */
+const urlParams = new URLSearchParams(window.location.search);
+const doctorFromURL = urlParams.get("doctor");
+
+if(doctorFromURL){
+document.getElementById("doctor").value = doctorFromURL;
+showDoctorTimes(doctorFromURL);
+}
+
+
+/* When doctor changes */
+document.getElementById("doctor").addEventListener("change", function(){
+
+const doctor = this.value;
+
+showDoctorTimes(doctor);
+
+});
+
+
+/* When date changes */
+dateInput.addEventListener("change", function(){
+
+const doctor = document.getElementById("doctor").value;
+const selectedDate = this.value;
+
+/* reload doctor time slots */
+showDoctorTimes(doctor);
+
+/* check booked slots for selected date */
+loadBookedTimes(selectedDate);
+
+});
+
+
+/* Submit Form */
+document.getElementById("form").addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+const name = document.getElementById("name").value;
+const phone = document.getElementById("phone").value;
+const email = document.getElementById("email").value;
+const treatment = document.getElementById("treatment").value;
+const doctor = document.getElementById("doctor").value;
+const date = document.getElementById("date").value;
+const time = document.getElementById("time").value;
+
+if(!/^[0-9]{10}$/.test(phone)){
+alert("Please enter a valid 10 digit mobile number");
+return;
+}
+
+const res = await fetch("http://localhost:3000/book-appointment",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+name,
+phone,
+email,
+treatment,
+doctor,
+date,
+time
+})
+});
+
+const data = await res.json();
+
+alert(data.message);
+
+loadBookedTimes(date);
+
+});
+
+});
+
+
+/* Show Doctor Times */
+function showDoctorTimes(doctor){
+
+const timeSelect = document.getElementById("time");
+
+timeSelect.innerHTML = '<option value="">Select Time</option>';
+
+if(doctorTimes[doctor]){
+
+doctorTimes[doctor].forEach(time=>{
+
+const option = document.createElement("option");
+
+option.value = time;
+
+option.textContent = time;
+
+timeSelect.appendChild(option);
+
+});
+
+}
+
+}
+
+</script>
+
+<script src="js/main.js"></script>
+</body>
+
+</html>

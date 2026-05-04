@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Admin Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+padding:40px;
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+padding:12px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+th{
+background:#0077cc;
+color:white;
+}
+
+tr:nth-child(even){
+background:#f2f2f2;
+}
+button{
+background:#e74c3c;
+color:white;
+border:none;
+padding:6px 12px;
+border-radius:4px;
+cursor:pointer;
+}
+
+button:hover{
+background:#c0392b;
+}
+#searchBox{
+width:300px;
+padding:10px;
+margin-bottom:20px;
+border:1px solid #ccc;
+border-radius:5px;
+display:block;
+margin-left:auto;
+margin-right:auto;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Dental Clinic Appointments</h2>
+<input type="text" id="searchBox" placeholder="Search by Name or Phone" onkeyup="searchAppointments()">
+
+<table>
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Phone</th>
+<th>Doctor</th>
+<th>Treatment</th>
+<th>Date</th>
+<th>Time</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="tableBody">
+
+</tbody>
+
+</table>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function(){
+loadAppointments();
+});
+
+async function loadAppointments(){
+
+const res = await fetch("http://localhost:3000/appointments");
+
+const data = await res.json();
+
+const table = document.getElementById("tableBody");
+
+table.innerHTML="";
+
+data.forEach(a => {
+
+table.innerHTML += `
+<tr>
+<td>${a.name}</td>
+<td>${a.phone}</td>
+<td>${a.doctor}</td>
+<td>${a.treatment}</td>
+<td>${a.date}</td>
+<td>${a.time}</td>
+<td>
+<button onclick="deleteAppointment('${a._id}')">
+Cancel
+</button>
+</td>
+</tr>
+`;
+
+});
+
+}
+
+async function deleteAppointment(id){
+
+if(!confirm("Cancel this appointment?")) return;
+
+await fetch(`http://localhost:3000/delete-appointment/${id}`,{
+method:"DELETE"
+});
+
+alert("Appointment Cancelled");
+
+loadAppointments();
+
+}
+function searchAppointments(){
+
+const input = document.getElementById("searchBox").value.toLowerCase();
+
+const rows = document.querySelectorAll("#tableBody tr");
+
+rows.forEach(row => {
+
+const name = row.children[0].textContent.toLowerCase();
+const phone = row.children[1].textContent.toLowerCase();
+
+if(name.includes(input) || phone.includes(input)){
+row.style.display="";
+}else{
+row.style.display="none";
+}
+
+});
+
+}
+</script>
+
+</body>
+
+</html>
